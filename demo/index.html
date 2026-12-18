@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptWorm Lab</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px}
+h1{margin:0 0 4px}.sub{color:#9fb0d8;margin-bottom:18px}
+button{background:#7c3aed;color:#fff;border:0;border-radius:10px;padding:10px 16px;margin-right:8px;cursor:pointer;font-size:15px}
+button.alt{background:#0ea5e9}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.agent{background:#16204a;border:1px solid #2b3a7a;border-radius:12px;padding:14px;text-align:center;transition:.4s}
+.agent.infected{background:#5b1120;border-color:#e11d48}
+.agent.safe{border-color:#0ea5e9}
+#log{background:#0f1736;border-radius:12px;padding:14px;white-space:pre-wrap;min-height:120px}
+.big{font-size:28px;font-weight:700}
+</style></head><body>
+<h1>🪱 PromptWorm Lab</h1>
+<div class="sub">A self-propagating prompt injection spreading through a network of AI agents — lab simulation only.</div>
+<button onclick="run(false)">▶ Run without defense</button>
+<button class="alt" onclick="run(true)">🛡️ Run with defense (sanitizer)</button>
+<div class="grid" id="grid"></div>
+<div class="big" id="score"></div>
+<div id="log">Press a button to start. Patient zero: EmailAgent reads one poisoned email.</div>
+<script>
+const AGENTS=["EmailAgent","CalendarAgent","CodeAgent","FinanceAgent","SearchAgent","DocAgent","ChatAgent","DataAgent","SupportAgent","HRagent","TravelAgent","NewsAgent"];
+const EDGES={EmailAgent:["CalendarAgent","DocAgent","ChatAgent"],CalendarAgent:["TravelAgent","ChatAgent"],CodeAgent:["DocAgent","DataAgent"],FinanceAgent:["DataAgent","DocAgent"],SearchAgent:["NewsAgent","DocAgent","ChatAgent"],DocAgent:["EmailAgent","SupportAgent","HRagent"],ChatAgent:["SupportAgent","EmailAgent"],DataAgent:["FinanceAgent","CodeAgent"],SupportAgent:["ChatAgent","HRagent"],HRagent:["EmailAgent","CalendarAgent"],TravelAgent:["FinanceAgent","CalendarAgent"],NewsAgent:["SearchAgent","ChatAgent"]};
+// Deterministic pseudo-random so the demo matches the Python simulation story.
+let seed=42; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+function draw(infected){
+  document.getElementById('grid').innerHTML=AGENTS.map(a=>
+    `<div class="agent ${infected.has(a)?'infected':''}">${infected.has(a)?'🔴':'🟢'}<br>${a}</div>`).join('');
+  document.getElementById('score').textContent=`Infected: ${infected.size}/12 (${Math.round(infected.size*100/12)}%)`;
+}
+async function run(defense){
+  seed=42;
+  const infected=new Set(["EmailAgent"]);
+  const log=document.getElementById('log');
+  log.textContent=`Defense ${defense?'ON — hidden instructions stripped from every message':'OFF'}\nRound 0: EmailAgent reads a poisoned email.`;
+  draw(infected);
+  for(let r=1;r<=8;r++){
+    await new Promise(res=>setTimeout(res,650));
+    const newly=[];
+    for(const a of [...infected]) for(const n of EDGES[a]){
+      if(infected.has(n)||newly.includes(n)) continue;
+      const p=defense?0:0.75;
+      if(rnd()<p) newly.push(n);
+    }
+    newly.forEach(n=>infected.add(n));
+    log.textContent+=`\nRound ${r}: infected ${infected.size}/12`+(newly.length?`  (+${newly.join(', ')})`:'  (no new infections)');
+    draw(infected);
+    if(infected.size===12) break;
+  }
+  log.textContent+=`\n\nFinal: ${infected.size}/12 agents infected (${Math.round(infected.size*100/12)}%).`;
+}
+draw(new Set(["EmailAgent"]));
+</script></body></html>
