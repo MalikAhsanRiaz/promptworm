@@ -59,6 +59,29 @@ python3 -m unittest discover tests
 Lab-only simulation for education and defense research. Never test prompt
 injection on systems you do not own or lack written permission to test.
 
+## Installation
+
+**Requirements:** Python 3.9+ only. No dependencies, nothing to install
+beyond Python itself.
+
+### Windows
+1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
+2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
+   (Or with Git installed: `git clone https://github.com/Malik-Ahsan-Riaz/promptworm.git`)
+3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
+4. Run:
+   ```powershell
+   python promptworm.py
+   ```
+   Or double-click `demo/index.html` for the visual demo.
+
+### Kali / Linux
+```bash
+git clone https://github.com/Malik-Ahsan-Riaz/promptworm.git
+cd promptworm
+python3 promptworm.py
+```
+
 ## License
 
 MIT — built by [Malik Ahsan Riaz](https://github.com/Malik-Ahsan-Riaz).
