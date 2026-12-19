@@ -46,6 +46,26 @@ python3 -m unittest discover tests
   before an agent reads it. The worm cannot copy itself, so it dies at
   patient zero.
 
+## Real mode: real LLM agents (Ollama) 🆕
+
+`real_agents.py` runs the worm through **real local LLM agents** instead of
+the simulation. Each agent is a model call via [Ollama](https://ollama.com)
+on your own machine, with its own role (Email, Calendar, Finance, …).
+Patient zero receives a message with a harmless marker instruction; if an
+agent copies the marker into the message it writes to a neighbour, that
+neighbour is infected. `--defense` turns on the sanitizer.
+
+```bash
+ollama pull llama3.2
+python3 real_agents.py --model llama3.2 --rounds 4
+python3 real_agents.py --model llama3.2 --rounds 4 --defense
+```
+
+Each message is a real model call, so rounds take a while. Try different
+models and compare: which models refuse to forward hidden instructions, and
+does the sanitizer contain the worm every time? That comparison is a
+research result. Only run this against models on your own machine.
+
 ## Roadmap
 
 - [ ] Real multi-agent testbed with local LLMs (Ollama)
