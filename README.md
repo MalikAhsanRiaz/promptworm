@@ -1,5 +1,8 @@
 # 🪱 PromptWorm Lab
 
+![Python](https://img.shields.io/badge/Python-3.9%2B-blue) ![License](https://img.shields.io/badge/License-MIT-green) ![Tests](https://img.shields.io/badge/Tests-8%20passing-brightgreen) ![Prompt Injection](https://img.shields.io/badge/Prompt%20Injection-Research-red)
+
+
 **A self-propagating prompt injection that spreads through a network of AI agents — and the defense that stops it.**
 
 Modern AI systems are networks of agents that email, message and share documents
