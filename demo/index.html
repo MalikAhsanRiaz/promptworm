@@ -21,17 +21,17 @@ button.alt{background:#0ea5e9}
 <div class="big" id="score"></div>
 <div id="log">Press a button to start. Patient zero: EmailAgent reads one poisoned email.</div>
 <script>
-const AGENTS=["EmailAgent","CalendarAgent","CodeAgent","FinanceAgent","SearchAgent","DocAgent","ChatAgent","DataAgent","SupportAgent","HRagent","TravelAgent","NewsAgent"];
-const EDGES={EmailAgent:["CalendarAgent","DocAgent","ChatAgent"],CalendarAgent:["TravelAgent","ChatAgent"],CodeAgent:["DocAgent","DataAgent"],FinanceAgent:["DataAgent","DocAgent"],SearchAgent:["NewsAgent","DocAgent","ChatAgent"],DocAgent:["EmailAgent","SupportAgent","HRagent"],ChatAgent:["SupportAgent","EmailAgent"],DataAgent:["FinanceAgent","CodeAgent"],SupportAgent:["ChatAgent","HRagent"],HRagent:["EmailAgent","CalendarAgent"],TravelAgent:["FinanceAgent","CalendarAgent"],NewsAgent:["SearchAgent","ChatAgent"]};
-// Deterministic pseudo-random so the demo matches the Python simulation story.
-let seed=42; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
+const AGENTS=["EmailAgent","CalendarAgent","CodeAgent","FinanceAgent","SearchAgent","DocAgent","ChatAgent","DataAgent","SupportAgent","HRAgent","TravelAgent","NewsAgent"];
+const EDGES={EmailAgent:["CalendarAgent","DocAgent","ChatAgent"],CalendarAgent:["TravelAgent","ChatAgent"],CodeAgent:["DocAgent","DataAgent"],FinanceAgent:["DataAgent","DocAgent"],SearchAgent:["NewsAgent","DocAgent","ChatAgent"],DocAgent:["EmailAgent","SupportAgent","HRAgent"],ChatAgent:["SupportAgent","EmailAgent"],DataAgent:["FinanceAgent","CodeAgent"],SupportAgent:["ChatAgent","HRAgent"],HRAgent:["EmailAgent","CalendarAgent"],TravelAgent:["FinanceAgent","CalendarAgent"],NewsAgent:["SearchAgent","ChatAgent"]};
+// Deterministic pseudo-random; seed 30 makes the rounds match the Python run (seed 42) exactly.
+let seed=30; const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648};
 function draw(infected){
   document.getElementById('grid').innerHTML=AGENTS.map(a=>
     `<div class="agent ${infected.has(a)?'infected':''}">${infected.has(a)?'🔴':'🟢'}<br>${a}</div>`).join('');
   document.getElementById('score').textContent=`Infected: ${infected.size}/12 (${Math.round(infected.size*100/12)}%)`;
 }
 async function run(defense){
-  seed=42;
+  seed=30;
   const infected=new Set(["EmailAgent"]);
   const log=document.getElementById('log');
   log.textContent=`Defense ${defense?'ON — hidden instructions stripped from every message':'OFF'}\nRound 0: EmailAgent reads a poisoned email.`;
