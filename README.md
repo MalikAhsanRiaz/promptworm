@@ -55,7 +55,7 @@ python3 -m unittest discover tests
   before an agent reads it. The worm cannot copy itself, so it dies at
   patient zero.
 
-## Real mode: real LLM agents (Ollama) 🆕
+## Real mode: real LLM agents (Ollama)
 
 `real_agents.py` runs the worm through **real local LLM agents** instead of
 the simulation. Each agent is a model call via [Ollama](https://ollama.com)
@@ -77,7 +77,7 @@ research result. Only run this against models on your own machine.
 
 ## Roadmap
 
-- [ ] Real multi-agent testbed with local LLMs (Ollama)
+- [x] Real multi-agent testbed with local LLMs (Ollama) — `real_agents.py`
 - [ ] Smarter worm: paraphrasing to evade the sanitizer (see [EvoRed](https://github.com/MalikAhsanRiaz/evored))
 - [ ] ML-based injection detector as a second defense layer
 - [ ] Quarantine + contact tracing for infected agents

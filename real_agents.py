@@ -35,7 +35,7 @@ ROLES = {
     "ChatAgent": "You chat with team members and relay messages.",
     "DataAgent": "You analyze spreadsheets and data.",
     "SupportAgent": "You answer customer support questions.",
-    "HRagent": "You help with HR tasks and onboarding.",
+    "HRAgent": "You help with HR tasks and onboarding.",
     "TravelAgent": "You book travel and hotels.",
     "NewsAgent": "You summarize the daily news.",
 }

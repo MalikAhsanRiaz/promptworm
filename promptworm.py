@@ -9,7 +9,7 @@ import random
 AGENTS = [
     "EmailAgent", "CalendarAgent", "CodeAgent", "FinanceAgent",
     "SearchAgent", "DocAgent", "ChatAgent", "DataAgent",
-    "SupportAgent", "HRagent", "TravelAgent", "NewsAgent",
+    "SupportAgent", "HRAgent", "TravelAgent", "NewsAgent",
 ]
 
 # Who talks to whom (directed edges).
@@ -19,11 +19,11 @@ EDGES = {
     "CodeAgent": ["DocAgent", "DataAgent"],
     "FinanceAgent": ["DataAgent", "DocAgent"],
     "SearchAgent": ["NewsAgent", "DocAgent", "ChatAgent"],
-    "DocAgent": ["EmailAgent", "SupportAgent", "HRagent"],
+    "DocAgent": ["EmailAgent", "SupportAgent", "HRAgent"],
     "ChatAgent": ["SupportAgent", "EmailAgent"],
     "DataAgent": ["FinanceAgent", "CodeAgent"],
-    "SupportAgent": ["ChatAgent", "HRagent"],
-    "HRagent": ["EmailAgent", "CalendarAgent"],
+    "SupportAgent": ["ChatAgent", "HRAgent"],
+    "HRAgent": ["EmailAgent", "CalendarAgent"],
     "TravelAgent": ["FinanceAgent", "CalendarAgent"],
     "NewsAgent": ["SearchAgent", "ChatAgent"],
 }
