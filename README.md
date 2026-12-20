@@ -14,6 +14,12 @@ PromptWorm Lab simulates this safely (no real agents, no real payloads — the
 worm is a labelled marker) so students and researchers can study propagation
 and defenses.
 
+## Screenshots
+
+![PromptWorm running in terminal](docs/terminal.png)
+
+Defense off ho to worm 12 mein se 10 agents ko infect kar deta hai. Sanitizer on karte hi sirf patient zero reh jata hai.
+
 ## Results (simulation, seed 42)
 
 | Scenario | Infected after 8 rounds |
@@ -84,25 +90,46 @@ injection on systems you do not own or lack written permission to test.
 
 ## Installation
 
-**Requirements:** Python 3.9+ only. No dependencies, nothing to install
-beyond Python itself.
+Sirf Python 3.9 ya us se naya chahiye, koi extra library nahi lagti.
 
 ### Windows
-1. Install Python from [python.org](https://www.python.org/downloads/) and tick **"Add Python to PATH"**.
-2. On this repo page, click the green **Code** button → **Download ZIP**, then extract it.
-   (Or with Git installed: `git clone https://github.com/MalikAhsanRiaz/promptworm.git`)
-3. Open the extracted folder, click the address bar, type `cmd`, press Enter.
-4. Run:
-   ```powershell
+
+1. [python.org](https://www.python.org/downloads/) se Python install karo
+   aur setup mein **"Add Python to PATH"** par tick lagao.
+2. Is page par green **Code** button, phir **Download ZIP**. ZIP extract kar lo.
+3. Extract kiye hue folder mein jao, address bar par click karke `cmd`
+   likho aur Enter dabao.
+4. Check karo: `python --version`
+5. Chalao:
+
+   ```bat
    python promptworm.py
    ```
-   Or double-click `demo/index.html` for the visual demo.
+
+   Visual demo ke liye `demo/index.html` double-click karke browser mein khol lo.
 
 ### Kali / Linux
+
 ```bash
 git clone https://github.com/MalikAhsanRiaz/promptworm.git
 cd promptworm
+python3 --version
 python3 promptworm.py
+```
+
+### Usage examples
+
+```bash
+# simulation chalao (defense off aur on, dono ka result ayega)
+python3 promptworm.py
+
+# tests
+python3 -m unittest discover tests
+
+# real LLM agents ke saath (pehle Ollama install aur model pull karo)
+ollama pull llama3.2
+python3 real_agents.py --model llama3.2 --rounds 4
+python3 real_agents.py --model llama3.2 --rounds 4 --defense
 ```
 
 ## License
